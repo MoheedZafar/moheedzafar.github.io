@@ -930,6 +930,27 @@
       outline-offset: 4px;
     }
 
+    /* Motion inspired by the reference's cinematic intro and section transitions. */
+    html.motion-ready .hero-copy > *, html.motion-ready .portrait-stage {
+      animation: hero-arrive 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+    html.motion-ready .hero-copy > :nth-child(2) { animation-delay: 90ms; }
+    html.motion-ready .hero-copy > :nth-child(3) { animation-delay: 170ms; }
+    html.motion-ready .hero-copy > :nth-child(4) { animation-delay: 250ms; }
+    html.motion-ready .portrait-stage { animation-delay: 180ms; }
+    @keyframes hero-arrive { from { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+    .page > section:not(.hero) { view-timeline-name: --section-reveal; view-timeline-axis: block; }
+    .page > section:not(.hero) > .shell { animation: section-arrive linear both; animation-timeline: --section-reveal; animation-range: entry 0% entry 30%; }
+    @keyframes section-arrive { from { opacity: .35; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    .portrait-frame { animation: portrait-float 6s ease-in-out infinite; }
+    @keyframes portrait-float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(.35deg); } }
+    .case-card, .app-card { transition: transform 320ms cubic-bezier(.2,.8,.2,1), border-color 260ms ease, box-shadow 260ms ease; }
+    .case-card:hover, .app-card:hover { transform: translateY(-8px); }
+    .button { position: relative; overflow: hidden; }
+    .button::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%); background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.16), transparent 70%); transition: transform 650ms ease; pointer-events:none; }
+    .button:hover::after { transform: translateX(120%); }
+    @media (prefers-reduced-motion: reduce) { .portrait-frame { animation: none; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1355,6 +1376,7 @@
   </footer>
 
   <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion-ready");
     const featuredProjects = [
       {
         name: "Track Focus",
